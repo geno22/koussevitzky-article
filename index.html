@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serge Koussevitzky — Anthony Gishford · Tempo, 1950</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Italianno&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f4ecdb;
+    --parchment-dark: #eaddc4;
+    --ink: #3a2f26;
+    --ink-soft: #6b5a48;
+    --crimson: #7b1e23;
+    --gold: #a8863a;
+    --gold-soft: #c9ab63;
+    --frame: #8a6d3b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Cormorant Garamond", serif;
+    background:
+      radial-gradient(ellipse at top, rgba(255,250,235,.65) 0%, rgba(244,236,219,0) 55%),
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(138,109,59,.05) 34px 35px),
+      var(--parchment);
+    color: var(--ink);
+    line-height: 1.9;
+    font-size: 1.16rem;
+  }
+
+  /* ─── กรอบคู่รอบทั้งหน้า สไตล์แผ่นปูมโบราณ ─── */
+  .page-frame {
+    min-height: 100vh;
+    border: 3px double var(--frame);
+    margin: 14px;
+    box-shadow: inset 0 0 60px rgba(120,90,40,.12);
+  }
+
+  header {
+    text-align: center;
+    padding: 3.2rem 1rem 2rem;
+    background: linear-gradient(180deg, rgba(123,30,35,.08), transparent);
+  }
+  .ornament {
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: .6em;
+    text-indent: .6em;
+    margin-bottom: .6rem;
+  }
+  header h1 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    color: var(--crimson);
+    letter-spacing: .04em;
+  }
+  header h1::after {
+    content: "";
+    display: block;
+    width: 180px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto 0;
+  }
+  header .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.15rem;
+    margin-top: .8rem;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: .9rem;
+    margin-top: 1.6rem;
+    flex-wrap: wrap;
+  }
+  nav button {
+    font-family: "Playfair Display", serif;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--ink-soft);
+    padding: .45rem 1.8rem;
+    cursor: pointer;
+    font-size: 1rem;
+    letter-spacing: .12em;
+    transition: all .25s ease;
+    border-radius: 2px;
+  }
+  nav button.active {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--parchment);
+  }
+  nav button:hover:not(.active) {
+    background: rgba(168,134,58,.15);
+    color: var(--ink);
+  }
+
+  main { max-width: 780px; margin: 0 auto; padding: 2rem 1.4rem 4rem; }
+
+  /* ─── ภาพเหรียญกรอบทอง ─── */
+  figure.portrait {
+    float: right;
+    width: min(280px, 70vw);
+    margin: 0 0 1.4rem 2rem;
+    padding: 10px;
+    background: linear-gradient(135deg, #d9bf82, #a8863a 45%, #e6cf9a 75%, #96742e);
+    box-shadow: 4px 6px 18px rgba(58,47,38,.35);
+  }
+  figure.portrait img {
+    display: block;
+    width: 100%;
+    filter: sepia(.28) contrast(1.02);
+    border: 2px solid #6e5320;
+  }
+  figure.portrait figcaption {
+    font-size: .85rem;
+    font-style: italic;
+    text-align: center;
+    color: #4a3a18;
+    background: #efe3c6;
+    padding: .45rem .5rem;
+    border-top: 1px solid #96742e;
+  }
+  @media (max-width: 560px) {
+    figure.portrait { float: none; margin: 0 auto 1.5rem; }
+  }
+
+  section.meta {
+    clear: none;
+    text-align: center;
+    font-size: .98rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--gold-soft);
+    border-bottom: 1px solid var(--gold-soft);
+    padding: .9rem 0;
+    margin-bottom: 2.4rem;
+  }
+  section.meta a { color: var(--crimson); }
+
+  article h2 {
+    font-family: "Playfair Display", serif;
+    color: var(--crimson);
+    font-size: 1.55rem;
+    text-align: center;
+    letter-spacing: .06em;
+    margin: 3rem auto 1.2rem;
+    max-width: 480px;
+  }
+  article h2::before, article h2::after {
+    content: "❦";
+    color: var(--gold);
+    font-size: 1.1rem;
+    vertical-align: middle;
+    margin: 0 .8em;
+  }
+  article h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.22rem;
+    font-style: italic;
+    color: var(--ink);
+    margin: 1.8rem 0 .4rem;
+  }
+  article p { margin-bottom: 1.15rem; text-align: justify; hyphens: auto; }
+  article p.indent { text-indent: 2.2em; }
+
+  /* อักษรตัวแรกใหญ่ แบบหนังสือโบราณ */
+  p.dropcap::first-letter {
+    font-family: "Playfair Display", serif;
+    font-size: 3.4em;
+    float: left;
+    line-height: .82;
+    padding: .06em .12em 0 0;
+    color: var(--crimson);
+    font-weight: 700;
+  }
+
+  blockquote {
+    font-style: italic;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--gold);
+    margin: 1.2rem 0;
+    padding-left: 1.1rem;
+  }
+  .note {
+    font-size: .95rem;
+    color: #7a5c2e;
+    background: rgba(201,171,99,.13);
+    border: 1px dashed var(--gold-soft);
+    padding: .6rem 1rem;
+    margin: .8rem 0 1.2rem;
+    text-align: left !important;
+  }
+  .signature {
+    font-family: "Italianno", cursive;
+    font-size: 2.2rem;
+    color: var(--crimson);
+    text-align: right;
+    margin-top: 1.5rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: .92rem;
+    font-style: italic;
+    padding: 1.8rem 1rem 2.4rem;
+  }
+  footer::before {
+    content: "❦ ❦ ❦";
+    display: block;
+    color: var(--gold);
+    letter-spacing: 1em;
+    text-indent: 1em;
+    margin-bottom: .8rem;
+  }
+  .hidden { display: none; }
+
+  /* ─── โน้ตดนตรีลอย ─── */
+  #notes-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .note {
+    position: absolute;
+    bottom: -60px;
+    color: var(--gold);
+    text-shadow: 0 1px 2px rgba(58,47,38,.15);
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translate(0, 0) rotate(-6deg);      opacity: 0; }
+    8%   { opacity: var(--peak); }
+    50%  { transform: translate(var(--sway), -52vh) rotate(7deg); }
+    85%  { opacity: var(--peak); }
+    100% { transform: translate(calc(var(--sway) * -.6), -108vh) rotate(-8deg); opacity: 0; }
+  }
+
+  main > *, header, footer, section.meta { position: relative; z-index: 1; }
+
+  /* เส้นหัวข้อเรืองแสงเบา ๆ */
+  article h2 { transition: letter-spacing .4s ease; }
+  article h2:hover { letter-spacing: .12em; }
+</style>
+</head>
+<body>
+<div class="page-frame">
+
+<header>
+  <div class="ornament">✦ ✦ ✦</div>
+  <h1>Serge Koussevitzky</h1>
+  <p class="subtitle">Сергей Александрович Кусевицкий · 1874–1951</p>
+  <p class="subtitle">โดย Anthony Gishford — <em>Tempo</em>, No. 16 (ฤดูร้อน 1950), หน้า 3–4</p>
+  <nav>
+    <button id="btn-th" class="active" onclick="showLang('th')">ภาษาไทย</button>
+    <button id="btn-en" onclick="showLang('en')">English</button>
+  </nav>
+</header>
+
+<main>
+
+<figure class="portrait">
+  <img src="koussevitzky-photo.jpg" alt="Serge Koussevitzky, portrait photograph, between 1920 and 1950">
+  <figcaption>Serge Koussevitzky<br><small>Wikimedia Commons · Public Domain</small></figcaption>
+</figure>
+
+<section class="meta">
+  <strong>Source:</strong> <em>Tempo</em>, New Series, No. 16 (Summer 1950), pp. 3–4<br>
+  Cambridge University Press · <a href="https://www.jstor.org/stable/943099" target="_blank" rel="noopener">jstor.org/stable/943099</a>
+</section>
+
+<!-- ================= ฉบับภาษาไทย ================= -->
+<article id="lang-th">
+
+<h2>บันทึกและข่าวคราว</h2>
+
+<h3>[รายการ John Weinzweig]</h3>
+<p class="note">เนื้อหาช่วงต้นของรายการนี้ไม่ปรากฏในไฟล์ PDF ต้นฉบับ</p>
+<p>...จอห์น ไวนซ์ไวก์ บทดนตรีบางส่วนจากบัลเลต์ของเขาเรื่อง <em>Red Ear of Corn</em> เคยแสดงไปแล้วก่อนหน้านี้ โดยที่ประชุมเห็นตรงกันว่าการสัมมนาครั้งนี้เป็นหมุดหมายสำคัญในพัฒนาการทางดนตรีของแคนาดา และได้สร้างข้อกำหนดต้นแบบที่ควรค่าแก่การนำไปเลียนแบบในเมืองอื่น ๆ ของแคนาดา</p>
+
+<h3>ผู้มาเยือนจากอาร์เจนตินา</h3>
+<p class="indent">ความสัมพันธ์ทางวัฒนธรรมระหว่างอาร์เจนตินากับยุโรปมีความแนบแน่นน้อยกว่าที่หวังไว้ ดังนั้นการมาเยือนครั้งล่าสุดของคู่นักเปียโนสองมือที่มีพรสวรรค์ คือ <strong>ตีลา และ จอห์น มอนเตส</strong> ผู้ซึ่งอาศัยอยู่ในกรุงบัวโนสไอเรสและมีส่วนสำคัญในการทำให้ผู้ฟังชาวละตินอเมริกาคุ้นเคยกับดนตรีสมัยใหม่ จึงเป็นที่สนใจเป็นพิเศษ</p>
+
+<h3>นักดนตรีเดี่ยวแห่งแทงเกิลวูด</h3>
+<p class="indent">ในเทศกาลเบอร์กเชอร์ปีนี้ มีศิลปินร่วมแสดง ได้แก่ <strong>เกรกอร์ ปิอาติกอร์สกี</strong>, <strong>รูธ พอสเซลต์</strong>, <strong>ลูคัส ฟอสส์</strong> และคู่นักเปียโน <strong>ลูโบชุตซ์ และ เนเมนอฟฟ์</strong> จะมีการแสดงคอนเสิร์ตวงออร์เคสตราถึงเก้าครั้ง หนึ่งในนั้นรวมถึงการแสดงครั้งแรกของบทประพันธ์ <em>La Vita Nuova</em> ของนาโบคอฟ ซึ่งระหว่างนี้นาโบคอฟเพิ่งไปเยือนอังกฤษมาหมาด ๆ</p>
+
+<h2>เซอร์เก คูเซวิตสกี</h2>
+
+<p class="dropcap">การมาเยือนลอนดอนครั้งล่าสุดของคูเซวิตสกีเป็นที่ยินดีต้อนรับด้วยเหตุผลหลายประการ ประการแรกคือเราไม่ได้ฟังเขาอำนวยเพลงที่นี่มาราวสิบห้าปีแล้ว อีกประการคือเราต้องการแสดงความเคารพบูชาต่อบุคคลผู้เป็นทั้งผู้อุปถัมภ์และผู้อุทิศตนให้แก่ดนตรีสมัยใหม่ที่สำคัญที่สุดคนหนึ่งของยุคซึ่งยังมีชีวิตอยู่ รวมถึงต่อนักดนตรีผู้ยิ่งใหญ่อีกด้วย อีกประการหนึ่งคือความอยากรู้ว่ากาลเวลาหรืออเมริกาได้ทิ้งร่องรอยอะไรไว้ในตัวเขาบ้าง และอีกประการคือโอกาสที่จะได้ถามเขาว่าเขามองยุโรปและโลกใบนี้ในภาพรวมเกี่ยวกับดนตรีในขณะนี้อย่างไร</p>
+
+<p class="indent">เมื่อนึกถึงชีวิตทางดนตรีอันเต็มเปี่ยมของปารีสในทศวรรษหลังสงครามโลกครั้งที่หนึ่ง (ยุคของ "คอนเสิร์ตคูเซวิตสกี" อันโด่งดัง ณ โรงละครช็องเซลีเซ) ผมจึงถามว่าเขาเห็นว่าขณะนี้ยังมีศูนย์รวมจุดหมายทางดนตรีที่เทียบเท่ากันอยู่หรือไม่ เขาเห็นว่าในแง่การสร้างสรรค์แล้วไม่มีแล้ว เช่น ไม่มีกลุ่มบุคคลใดที่ทำงานด้วยเจตนารมณ์เทียบเคียงหรือชัดเจนเด่นชัดเท่ากลุ่ม <em>Les Six</em> ก็ไม่มีความรู้สึกตื่นเต้นทางปัญญาและพรสวรรค์ที่กระทบกันประกายไฟแบบในสมัยนั้นอีก เขากล่าวว่าในภาพรวม ยุคหลังสงครามของเราในปัจจุบันนี้ให้ความสำคัญกับ "การถ่ายทอดตีความ" มากกว่า "การสร้างสรรค์" ขณะเดียวกัน เขาเชื่อว่าในอังกฤษมีนักประพันธ์เพลงที่มีพรสวรรค์ระดับสูงอยู่หลายคน นอกจากวอห์น วิลเลียมส์, วิลเลียม วอลตัน และเบนจามิน บริเทน เขาเพิ่งอ่านโน้ตขนาดย่อของซิมโฟนีที่ 5 ของรับรามา และชี้ให้ดูเป็นหลักฐานประกอบ</p>
+
+<p class="indent">ผมถามว่าเขาคิดว่านักประพันธ์เพลงยุโรปจะเสียเปรียบหรือไม่จากการย้ายถิ่นไปอยู่สหรัฐอเมริกา หรือโดยข้อเท็จจริงแล้ว ดินแดนยุโรปที่รากของอารยธรรมฝังลึกจนเป็นที่มาของความอุดมสมบูรณ์ทางจิตวิญญาณนั้น อเมริกาซึ่งรากเหง้าทางอารยธรรมค่อนข้างตื้นยังขาดสิ่งนี้อยู่หรือไม่ เขาเห็นด้วยว่าในรายบุคคลนั้นจริง ๆ นักประพันธ์เพลงก็ต้องการผืนดินบ้านเกิดของตน แต่ไม่ใช่กฎเกณฑ์ที่ต้องเป็นเช่นนั้นเสมอไป ในมุมมองของเขา นักประพันธ์เพลงก็เหมือนนักวิทยาศาสตร์ ไม่ต้องการเครื่องอุปกรณ์แห่งการดำรงชีวิตมากนักเพื่อทำภารกิจของตน และสามารถดูดซับคุณค่าอาหารทางจิตใจได้จากสิ่งแวดล้อมที่เหมาะสมได้จากที่ใดก็ได้</p>
+
+<p class="indent">จากประเด็นนี้ และเนื่องจากการเดินทางไปเยือนอิสราเอลเมื่อเร็ว ๆ นี้ ซึ่งผมทราบดีว่าสร้างความประทับใจให้เขาอย่างลึกซึ้ง ผมจึงถามว่าเขาคิดว่าการสถาปนารัฐยิวเอกราชจะเป็นการปลดปล่อยแรงบันดาลใจที่สร้างสรรค์ทางศิลปะในทางที่ชาวยิวจะทำให้โลกมั่งคั่งยิ่งขึ้นกว่าสมัยที่พวกเขากระจัดกระจายอยู่เป็นชุมชนหรือเป็นรายบุคคลในชีวิตชาติของประเทศอื่น ๆ หรือไม่ หรืออาจเป็นไปได้ว่าเมื่อเป็นชาติที่ตั้งหลักแหล่งในแผ่นดินของตนเองแล้ว พวกเขาอาจกลับหันเข้าหาภายในและเติบโตแบบคับแคบแบบท้องถิ่น คำถามนี้เห็นได้ชัดว่าเกินขนาดไปสำหรับโอกาสเช่นนี้ แต่ก็เป็นคำถามที่ผู้อ่านอัตชีวประวัติของด็อกเตอร์ไฮม์ ไวซ์มันน์ไม่มีทางไม่ถาม คูเซวิตสกีกล่าวว่าเขามั่นใจว่ารัฐยิวจะสร้างคุณูปการที่สำคัญและเป็นบวกให้กับโลกด้วยรูปแบบใดรูปแบบหนึ่ง ระดับสติปัญญาของพลเมืองจำนวนมากแม้แต่คนระดับล่างสุดก็สูงมาก และยิ่งไปกว่านั้น พวกเขายังตอบสนองต่อแรงกระตุ้นของความทะเยอทะยานครั้งยิ่งใหญ่ด้วย ความหลงใหลและการชื่นชมดนตรีของพวกเขาเป็นไปอย่างน่าเคลื่อนไหวน่าประทับใจเป็นอย่างยิ่ง เขาได้พบมาแล้ว</p>
+
+<p class="indent">ผมได้ถามต่อไปว่าความประทับใจของด็อกเตอร์คูเซวิตสกีที่มีต่อวงออร์เคสตรายุโรปโดยทั่วไปเป็นอย่างไร—ตราบเท่าที่เขาจะใจเปิดเผย—และเปรียบเทียบกับวงออร์เคสตราอเมริกันโดยทั่วไปอย่างไร เขาพอใจกับวงออร์เคสตราบางวงที่เขาได้อำนวยเพลงมาก เช่น วงลอนดอนฟิลฮาร์มอนิก, วงวิทยุกระจายเสียงฝรั่งเศส และวงออร์เคสตราบรัสเซลส์ ล้วนแล้วแต่ดีเป็นพิเศษ แต่วงออร์เคสตราจำนวนมากที่มีศักยภาพที่จะดีได้ ต้องทนทุกข์อยู่ภายใต้ระบบ "วาทยกรรับเชิญ" ที่แพร่หลายอยู่ในขณะนี้ หากวงออร์เคสตราใดจะทำให้ถึงขีดสูงสุดของศักยภาพได้ วงนั้นต้องทำงานอย่างสม่ำเสมอต่อเนื่องเป็นระยะเวลายาวนานภายใต้การนำของบุคคลเพียงคนเดียว และเป็นเพราะทรัพยากรและสิ่งอำนวยความสะดวกที่มากกว่าของวงอเมริกันทำให้ทำเช่นนั้นได้ วงออร์เคสตราอเมริกันที่ดีที่สุดจึงเหนือกว่าวงออร์เคสตรายุโรปที่ดีที่สุด</p>
+
+<p class="indent">สื่อมวลชนเคยรายงานว่าคูเซวิตสกีเสียใจกับความยากลำบากในการทำให้ผู้ฟังยอมรับบทประพันธ์ใหม่ ๆ เนื่องจากตัวเขาเองได้ทำมามากมาย—อาจมากกว่ามนุษย์ที่ยังมีชีวิตอยู่คนใดก็ตาม—inการให้การสนับสนุนอย่างเป็นรูปธรรมแก่นักประพันธ์เพลงรุ่นเยาว์ ผมจึงถามเขาว่าทัศนคติแบบนี้เกิดจากการค่อย ๆ พัฒนาขึ้นเป็นขั้นตอน หรือเป็นนโยบายที่วางไว้โดยตั้งใจตลอดช่วงระยะเวลาอันยาวนาน เขากล่าวว่ามันเริ่มตั้งแต่ต้นอาชีพวาทยกรของเขา เขาเชื่อว่าการยอมรับดนตรีใหม่เป็นสิ่งสำคัญ ไม่ใช่เพียงเพื่อตัวมันเอง แต่เพื่อป้องกันไม่ให้บทประพันธ์มาตรฐานที่มีอยู่กลายเป็นของตาย ถ้าผู้คนเต็มใจฟังแต่เพลงที่ยอมรับไปแล้วอย่างเดียวตลอดไป วันหนึ่งความหมายของมันก็จะเลือนหายและพวกเขาก็จะไม่อยากฟังอีก ผู้ฟังคอนเสิร์ตชาวอเมริกันก็อนุรักษ์นิยมพอ ๆ กับชาวยุโรป—ยกเว้นในมหาวิทยาลัย และในสถานที่อย่างแทงเกิลวูด ที่ซึ่งรวบรวมเยาวชนและบุคคลระดับสูงทางดนตรีจากโลกภายนอกที่กว้างใหญ่ไว้ด้วยกัน</p>
+
+<h3>[ย่อหน้าสุดท้าย]</h3>
+<p class="note">ย่อหน้าสุดท้ายถูกตัดขอบขวาในไฟล์ PDF ต้นฉบับ จึงแปลได้เพียงเศษเสี้ยว</p>
+<p>...ผมได้ชี้ให้ด็อกเตอร์ ... [ข้อความขาดหาย] ... อำนวยเพลงด้วยความกระตือรือร้น ... อย่างแท้จริงง่าย ๆ ... การฟังในระหว่างวันก่อนหน้านี้</p>
+<p class="signature">— A.G.</p>
+
+</article>
+
+<!-- ================= English version ================= -->
+<article id="lang-en" class="hidden">
+
+<h2>Notes and News</h2>
+
+<h3>[John Weinzweig]</h3>
+<p class="note">The opening of this item is not present in the source PDF.</p>
+<p>...John Weinzweig. An excerpt from Weinzweig's ballet, <em>Red Ear of Corn</em>, had previously been given. It was generally agreed that the Symposium was a landmark in Canadian musical development, and that it created a precedent worthy of emulation by other Canadian cities.</p>
+
+<h3>Visitors from Argentina</h3>
+<p class="indent">Cultural links between the Argentine and Europe are less strong than might be wished, and so the recent visit of a pair of gifted duo-pianists, <strong>Tila and John Montes</strong>, who live in Buenos Aires and have done much to familiarise Latin-American audiences with contemporary music, was of particular interest.</p>
+
+<h3>Tanglewood Soloists</h3>
+<p class="indent">At this year's Berkshire Festival <strong>Gregor Piatigorsky</strong>, <strong>Ruth Posselt</strong>, <strong>Lucas Foss</strong> and <strong>Luboshutz and Nemenoff</strong>, duo pianists, are all participating. There will be nine orchestral concerts, one of which will include the first performance of Nabokov's <em>La Vita Nuova</em>. Nabokov, incidentally, was recently in England on a visit.</p>
+
+<h2>Serge Koussevitzky</h2>
+
+<p class="dropcap">Koussevitzky's recent visit to London was welcome for a variety of reasons. The first of these was that we had not heard him conduct here for some fifteen years; another was that we wanted to pay tribute to one of the most important living patrons and benefactors of modern music as well as to a great musician; another was curiosity as to whether time, or America, had left their mark on him; yet another was the chance it afforded to ask him how he found Europe, and the world generally, as far as music was concerned, at the present moment.</p>
+
+<p class="indent">Remembering the vital musical life of Paris during the decade following the first world war (the time of the famous "Concerts Koussevitzky" at the Théâtre des Champs-Élysées), I asked whether it appeared to him that there was any equivalent centre of gravity for music at the present time. He thought that in the creative sense there was not: there was not, for instance, any group of people working with intentions quite comparable to or as clearly defined as those of <em>Les Six</em>; there was not quite the same feeling of intellectual excitement, of creative talents striking sparks off one another, as in those days. He said that, broadly speaking, it seemed to him that in our present post-war period, the emphasis was on interpretation rather than creation. At the same time, he believed that in England there was a number of composers—besides Vaughan Williams and William Walton and Benjamin Britten—who possessed gifts of a high order. He had just been reading the miniature score of Rubbra's Fifth Symphony, and pointed to it by way of evidence.</p>
+
+<p class="indent">I asked whether he thought that European composers were liable to suffer as a result of being transplanted to the United States; whether, in fact, there was a fecundity about the soil of Europe, in which civilisation had such deep roots, that America, in which the roots of civilisation were comparatively shallow, still lacked. In individual cases it is true that a composer needs his native soil, he agreed, but not necessarily as a rule. In his view the composer is rather like the scientist, needing little of the apparatus of living in order to perform his task, and able to draw nourishment from a congenial environment anywhere.</p>
+
+<p class="indent">Arising out of this, and because of his recent visit to Israel, which I knew had impressed him deeply, I asked him whether he thought that the establishment of an independent Jewish State was likely to set free creative impulses in the arts by which the Jews might enrich the world to an even greater extent than they had as scattered communities, or as individuals participating in the national life of other countries; or could it be that as a nation established in their own territory they might rather turn inwards and grow parochial. This question was obviously out of scale with the occasion, but was one which no reader of Dr. Chaim Weizmann's autobiography could fail to ask. Koussevitzky said he was convinced that the Jewish State was going to make an important positive contribution to the world in one form or another. The standard of intelligence among many of even its humblest citizens was very high, and in addition they were responding to the stimulus of a great endeavour. Their enthusiasm for and appreciation of music was moving in a quite extraordinary way, he had found.</p>
+
+<p class="indent">I enquired next what had been Dr. Koussevitzky's impression of European orchestras generally—in so far as he might be disposed to reveal it—and how they compared with American orchestras generally. He had been very pleased with some of the orchestras with which he had played: The London Philharmonic, the Radiodiffusion Française, and the Brussels Orchestra, for instance, were exceedingly good. But many orchestras which could be good, suffered under the prevalent system of "guest conductors." If any orchestra were to realise its potentialities, it must work consistently over an extended period under the direction of one man. It was because their greater resources and facilities made this possible for them that the best American orchestras were better than the best European orchestras.</p>
+
+<p class="indent">Koussevitzky had been reported in the press as lamenting the difficulty of getting audiences to accept new works. He has himself done so much—perhaps more than any other living man—to give practical encouragement to young composers that I asked him whether this was an attitude at which he had arrived by gradual stages, or whether it was a deliberate policy pursued over a long period. He said that it dated from the very start of his career as a conductor. He believed that the acceptance of new music was important, not only for its own sake, but also to prevent the established repertoire from becoming moribund. If people were only prepared to go on listening to the works they had accepted already, the time would come when the meaning of them became lost and they did not want to hear them any more. American concert audiences were as conservative as European ones—except in universities and in a place like Tanglewood, where is gathered youth and a musical elite from the wider world.</p>
+
+<h3>[Final paragraph]</h3>
+<p class="note">The final paragraph is truncated at the right margin in the source PDF.</p>
+<p>I showed Dr. ... *[text missing]* ... listening during the previous days.</p>
+<p class="signature">— A.G.</p>
+
+</article>
+
+</main>
+
+<footer>
+  Digitized via JSTOR · Compiled &amp; translated 2026
+</footer>
+
+</div>
+
+<script>
+function showLang(lang) {
+  document.getElementById('lang-th').classList.toggle('hidden', lang !== 'th');
+  document.getElementById('lang-en').classList.toggle('hidden', lang !== 'en');
+  document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+}
+
+/* ─── สร้างโน้ตดนตรีลอยขึ้น ─── */
+(function spawnNotes() {
+  const layer = document.createElement('div');
+  layer.id = 'notes-layer';
+  document.body.appendChild(layer);
+
+  const glyphs = ['\u266A', '\u266B', '\u266C', '\u2669', '\uD834\uDD1E'];
+  const COUNT = window.innerWidth < 600 ? 10 : 18;
+
+  for (let i = 0; i < COUNT; i++) {
+    const n = document.createElement('span');
+    n.className = 'note';
+    n.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    n.style.left = (Math.random() * 100) + '%';
+    n.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+    n.style.setProperty('--sway', ((Math.random() * 120 - 60)).toFixed(0) + 'px');
+    n.style.setProperty('--peak', (0.14 + Math.random() * 0.22).toFixed(2));
+    const dur = 16 + Math.random() * 20;
+    n.style.animationDuration = dur + 's';
+    n.style.animationDelay = (-Math.random() * dur) + 's';
+    layer.appendChild(n);
+  }
+
+  /* เคารพการตั้งค่าลดแอนิเมชันของผู้ใช้ */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    layer.style.display = 'none';
+  }
+})();
+</script>
+
+</body>
+</html>
